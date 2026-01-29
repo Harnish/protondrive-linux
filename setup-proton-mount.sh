@@ -4,7 +4,13 @@
 REMOTE_NAME="proton"
 MOUNT_POINT="$HOME/ProtonDrive"
 SYSTEMD_UNIT="$HOME/.config/systemd/user/rclone-proton.mount.service"
-RCLONE_BIN="/usr/local/bin/rclone"
+RCLONE_BIN=`command -v rclone`
+if [ -z "${RCLONE_BIN}" ];
+then 
+  echo "Cannot find rclone binary in path"
+  exit
+fi
+
 LOG_DIR="$HOME/.cache/rclone"
 LOG_FILE="$LOG_DIR/rclone-proton.log"
 
