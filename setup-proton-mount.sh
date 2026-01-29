@@ -8,6 +8,7 @@ RCLONE_BIN=`command -v rclone`
 if [ -z "${RCLONE_BIN}" ];
 then 
   echo "Cannot find rclone binary in path"
+  echo "Please install rclone"
   exit
 fi
 
